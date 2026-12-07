@@ -1,63 +1,58 @@
-name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MASUD RX</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a0a0a;color:#fff;text-align:center}
-.top{padding:20px}
-.top img{width:80px;height:80px;border-radius:50%;border:2px solid #fff;object-fit:cover}
-.top h1{color:#ff2d55;margin:10px 0 0;font-size:32px}
-.top p{color:#aaa;margin:5px}
-.box{background:#1a1a1a;margin:12px;padding:16px;border-radius:14px;text-align:left}
-.box h2{margin:0;color:#ffcc00;font-size:18px}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px}
-.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#ff2d55;color:#fff;font-size:17px;font-weight:bold}
-.btn2{background:#00c853}
-.vip{background:#ff2d55;text-align:center;padding:15px;border-radius:12px;font-weight:bold;font-size:19px}
-.price{display:flex;justify-content:space-between;align-items:center;background:#2a2a2a;padding:11px;border-radius:10px;margin:8px 0}
-.price button{width:75px;padding:8px;background:#ff2d55;border:none;color:#fff;border-radius:8px;font-weight:bold}
-.hidden{display:none}
-.ok{background:#00c853;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin-top:10px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0a0a0a;color:#fff;text-align:center}.top{padding:20px}.top img{width:80px;height:80px;border-radius:50%;border:2px solid #ff2d55}.top h1{color:#ff2d55;font-size:32px}.box{background:#1a1a1a;margin:12px;padding:16px;border-radius:14px;text-align:left}input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0}.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#ff2d55;color:#fff;font-weight:bold;margin:6px 0}.vip{background:#ff2d55;text-align:center;padding:15px;border-radius:12px;font-weight:bold}.price{display:flex;justify-content:space-between;background:#2a2a2a;padding:11px;border-radius:10px;margin:8px 0}.price button{width:75px;padding:8px;background:#ff2d55;border:none;color:#fff;border-radius:8px}.hidden{display:none}.ok{background:#00c853;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
 </style>
 </head>
 <body>
-
-<!-- LOGIN PAGE - সবাই ঢুকতে পারবে -->
-<div id="loginPage">
-<div class="top"><img src="masud.jpg"><h1>MASUD RX</h1><p>LOGIN WITH YOUR ID</p></div>
-<div class="box">
-<h2>🔐 LOGIN</h2>
-<p style="color:#ccc">তোমার যেকোনো ID দিয়ে ঢুকো, যে কেউ ঢুকতে পারবে</p>
-<input id="userId" placeholder="তোমার ID লিখো">
+<div id="loginPage"><div class="top"><img src="masud.jpg"><h1>MASUD RX</h1><p>OFFICIAL LOGIN</p></div>
+<div class="box"><h2>🔐 LOGIN - নিজের ID দিয়ে</h2>
+<button class="btn" style="background:#1877F2" onclick="chooseLogin('Facebook')">Facebook</button>
+<button class="btn" style="background:#EA4335" onclick="chooseLogin('Gmail')">Gmail</button>
+<button class="btn" style="background:#000;border:1px solid #555" onclick="chooseLogin('iOS')">iOS</button>
+<p id="choosed" style="text-align:center;color:#ffcc00">👆 একটা বাছো</p>
+<input id="socialId" placeholder="তোমার নিজের ID / নাম">
+<input id="ffUid" type="number" placeholder="Free Fire UID">
 <button class="btn" onclick="login()">LOGIN / ENTER</button>
-</div>
-</div>
+<button class="btn" style="background:#333" onclick="showCreate()">+ CREATE NEW ACCOUNT</button>
+</div></div>
 
-<!-- MAIN APP - আগের ডিজাইন -->
-<div id="mainPage" class="hidden">
-<div class="top"><img src="masud.jpg"><h1>MASUD RX</h1><p>Welcome: <b id="showId"></b></p></div>
+<div id="createPage" class="hidden"><div class="top"><h1>NEW ACCOUNT</h1></div>
+<div class="box"><h2>📝 নতুন একাউন্ট - নিজের পরিচয় দিয়ে</h2>
+<input id="newName" placeholder="তোমার আসল নাম">
+<input id="newUid" type="number" placeholder="Free Fire UID">
+<button class="btn" style="background:#00c853" onclick="createAcc()">ACCOUNT তৈরি করো</button>
+<button class="btn" style="background:#333" onclick="backLogin()">← Back</button>
+</div></div>
 
-<div class="box"><div class="vip">MASUD RX VIP PANEL</div>
-<p style="text-align:center;color:#ccc;margin:10px 0">VIP SNC FREE - Admin Password দিয়ে Unlock করো</p>
-<input id="adminPass" type="password" placeholder="Admin Password লিখো">
-<button class="btn" onclick="unlockVIP()">UNLOCK VIP SNC</button>
-<div id="vipOk" class="hidden"><div class="ok">✅ VIP SNC UNLOCKED!<br>এখন তুমি VIP SNC ব্যবহার করতে পারবে</div></div>
-</div>
+<div id="mainPage" class="hidden"><div class="top"><h1>MASUD RX</h1><p>Welcome: <b id="showName"></b> | UID: <b id="showUid"></b></p><button class="btn" style="width:120px;background:#333" onclick="openSettings()">⚙️ SETTINGS</button></div>
+<div class="box"><h2>📱 SNC - RAM অনুযায়ী</h2><select id="ramSelect" onchange="changeSNC()"><option>4GB 64GB</option><option>6GB 64GB</option><option selected>8GB 128GB</option><option>12GB 256GB</option></select><div class="ok" id="sncBox">SNC FOR 8GB 128GB - AUTO ACTIVE ✅</div></div>
+<div class="box"><div class="vip">MASUD RX VIP PANEL</div><input id="adminPass" type="password" placeholder="Admin Password" style="margin-top:10px"><button class="btn" onclick="unlockVIP()">UNLOCK VIP SNC</button><div id="vipOk" class="hidden"><div class="ok">✅ VIP UNLOCKED!</div></div></div>
+<div class="box" style="text-align:center"><h2>🔑 FREE PASSWORD</h2><p style="font-size:22px;background:#000;padding:12px;border-radius:10px">@shakil143@</p><button class="btn" style="background:#00c853" onclick="copyPass()">COPY</button></div>
+<div class="box"><h2>💎 PANEL PRICE</h2><div class="price"><b>1 দিন - 50 TK</b><button onclick="buy('1 Day 50')">BUY</button></div><div class="price"><b>3 দিন - 100 TK</b><button onclick="buy('3 Days 100')">BUY</button></div><div class="price"><b>7 দিন - 120 TK</b><button onclick="buy('7 Days 120')">BUY</button></div><div class="price"><b>15 দিন - 200 TK</b><button onclick="buy('15 Days 200')">BUY</button></div><div class="price"><b>30 দিন - 399 TK</b><button onclick="buy('30 Days 399')">BUY</button></div></div>
+<div class="box"><h2>📞 CONTACT</h2><p>Telegram: @masudrx<br>Gmail: masudrx@gmail.com<br>YouTube: MASUD RX</p></div></div>
 
-<div class="box" style="text-align:center">
-<h2 style="text-align:center">🔑 FREE ADMIN PASSWORD</h2>
-<p style="font-size:22px;background:#000;padding:12px;border-radius:10px">@shakil143@</p>
-<button class="btn btn2" onclick="copyPass()">COPY PASSWORD</button>
-</div>
+<div id="settingsPage" class="hidden"><div class="top"><h1>⚙️ SETTINGS</h1></div><div class="box"><p>Settings & Privacy</p><p>🌙 Night Mode <button onclick="document.body.style.background=document.body.style.background=='white'?'#0a0a0a':'white';document.body.style.color=document.body.style.color=='black'?'#fff':'black'">ON/OFF</button></p><p>🌍 ভাষা: <select><option>বাংলা</option><option>English</option><option>Hindi</option><option>Urdu</option><option>Arabic</option></select></p><p>🔒 App Lock <button onclick="alert('App Lock চালু')">SET</button></p><p>❓ Forget Password <button onclick="alert('Gmail এ লিংক যাবে')">RESET</button></p><p>🆘 Help Line: masudrx@gmail.com</p><button class="btn" style="background:#333" onclick="backMain()">← Back</button><button class="btn" onclick="logout()">LOG OUT</button></div></div>
 
-<div class="box">
-<h2>💎 PANEL PRICE - আমার থেকে নিতে হবে</h2>
-<div class="price"><div><b>1 দিন</b><br><span style="color:#ffcc00">50 টাকা</span></div><button onclick="buy('1 Day - 50 TK')">BUY</button></div>
-<div class="price"><div><b>3 দিন</b><br><span style="color:#ffcc00">100 টাকা</span></div><button onclick="buy('3 Days - 100 TK')">BUY</button></div>
-<div class="price"><div><b>7 দিন</b><br><span style="color:#ffcc00">120 টাকা</span></div><button onclick="buy('7 Days - 120 TK')">BUY</button></div>
-<div class="price"><div><b>15 দিন</b><br><span style="color:#ffcc00">300 টাকা</span></div><button onclick="buy('15 Days - 300 TK')">BUY</button></div>
-<div class="price"><div><b>30 দিন</b><br><span style="color:#ffcc00">499 টাকা</span></div><button onclick="buy('30 Days - 499 TK')">BUY</button></div>
-<p style="color:#aaa;font-size:13px;text-align:center">প্যানেল কিনতে BUY এ চাপ দিয়ে মেসেজ করো</p>
-</div>
-' নিতে WhatsApp এ মেসেজ করো - MASUD RX');}
+<script>
+let loginType='Facebook';
+function chooseLogin(t){loginType=t;document.getElementById('choosed').innerText='বাছছো: '+t;}
+function login(){let id=document.getElementById('socialId').value;let uid=document.getElementById('ffUid').value;if(!id||!uid){alert('ID আর UID লিখো');return;}goMain(id,uid);}
+function goMain(id,uid){document.getElementById('showName').innerText=id;document.getElementById('showUid').innerText=uid;document.getElementById('loginPage').classList.add('hidden');document.getElementById('createPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');}
+function showCreate(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('createPage').classList.remove('hidden');}
+function backLogin(){document.getElementById('createPage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
+function createAcc(){let n=document.getElementById('newName').value;let uid=document.getElementById('newUid').value;if(!n||!uid){alert('নাম আর UID লিখো');return;}alert('একাউন্ট হয়ে গেছে: '+n);goMain(n,uid);}
+function changeSNC(){let r=document.getElementById('ramSelect').value;document.getElementById('sncBox').innerText='SNC FOR '+r+' - AUTO ACTIVE ✅';}
+function unlockVIP(){if(document.getElementById('adminPass').value==='@shakil143@'){document.getElementById('vipOk').classList.remove('hidden');alert('Unlocked!');}else{alert('ভুল পাসওয়ার্ড');}}
+function copyPass(){navigator.clipboard.writeText('@shakil143@');alert('Copy হয়ে গেছে');}
+function buy(p){alert(p+' নিতে Telegram / Gmail এ মেসেজ করো');}
+function openSettings(){document.getElementById('mainPage').classList.add('hidden');document.getElementById('settingsPage').classList.remove('hidden');}
+function backMain(){document.getElementById('settingsPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');}
+function logout(){document.getElementById('settingsPage').classList.add('hidden');document.getElementById('mainPage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
 </script>
 </body>
+</html>
