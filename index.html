@@ -3,84 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MASUD RX - HACK RX 10</title>
+<title>MASUD RX</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#0a0a0a;color:#fff;padding:15px}
-.top{text-align:center;margin-top:10px}
-.top img{width:130px;height:130px;border-radius:50%;border:3px solid #ff0000;object-fit:cover}
-.top h1{font-size:28px;margin-top:8px}
-.top h1 span{color:#ff0000}
-.top p{color:#aaa;font-size:13px;margin-top:3px}
-.login{background:#1a1a1a;padding:15px;border-radius:15px;margin-top:18px}
-.login input{width:100%;padding:12px;border-radius:10px;border:none;background:#2a2a2a;color:#fff;margin-top:8px;outline:none}
-.login button{width:100%;padding:12px;border:none;border-radius:10px;background:#ff0000;color:#fff;font-weight:bold;margin-top:10px}
-.title{font-size:18px;margin:20px 0 10px;font-weight:bold}
-.title span{color:#00ff00}
-.card{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.card small{color:#00ff00}
-.card button{background:#ff0000;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.lock-box{background:#1a1a1a;padding:18px;border-radius:15px;text-align:center}
-.lock-box input{width:100%;padding:12px;border-radius:10px;border:none;background:#2a2a2a;color:#fff;outline:none;margin-top:10px;text-align:center}
-.lock-box button{width:100%;padding:12px;border:none;border-radius:10px;background:#ff0000;color:#fff;font-weight:bold;margin-top:10px}
-.yt{margin-top:14px;text-align:center}
-.yt a{display:inline-block;background:#ff0000;width:55px;height:55px;border-radius:50%;line-height:55px;font-size:28px;color:#fff;text-decoration:none}
-.panel{background:linear-gradient(135deg,#ff0000,#ff6600);padding:18px;border-radius:15px}
-.contact{margin-top:15px}
-.contact a{display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none;color:#fff;font-weight:bold;margin-bottom:10px}
-.tg{background:#0088cc}
-.gmail{background:#fff;color:#000 !important}
-.footer{text-align:center;color:#555;font-size:12px;margin:20px 0}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0a0a0a;color:#fff;text-align:center}
+.top{padding:20px}
+.top img{width:80px;height:80px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.top h1{color:#ff2d55;margin:10px 0 0;font-size:32px}
+.top p{color:#aaa;margin:5px}
+.box{background:#1a1a1a;margin:12px;padding:16px;border-radius:14px;text-align:left}
+.box h2{margin:0;color:#ffcc00;font-size:18px}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#ff2d55;color:#fff;font-size:17px;font-weight:bold}
+.btn2{background:#00c853}
+.vip{background:#ff2d55;text-align:center;padding:15px;border-radius:12px;font-weight:bold;font-size:19px}
+.price{display:flex;justify-content:space-between;align-items:center;background:#2a2a2a;padding:11px;border-radius:10px;margin:8px 0}
+.price button{width:75px;padding:8px;background:#ff2d55;border:none;color:#fff;border-radius:8px;font-weight:bold}
+.hidden{display:none}
+.ok{background:#00c853;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="top">
-<img src="masud.jpg" alt="MASUD RX">
-<h1>MASUD <span>RX</span></h1>
-<p id="welcomeText">HACK RX 10</p>
+
+<!-- LOGIN PAGE - সবাই ঢুকতে পারবে -->
+<div id="loginPage">
+<div class="top"><img src="masud.jpg"><h1>MASUD RX</h1><p>LOGIN WITH YOUR ID</p></div>
+<div class="box">
+<h2>🔐 LOGIN</h2>
+<p style="color:#ccc">তোমার যেকোনো ID দিয়ে ঢুকো, যে কেউ ঢুকতে পারবে</p>
+<input id="userId" placeholder="তোমার ID লিখো">
+<button class="btn" onclick="login()">LOGIN / ENTER</button>
 </div>
-<div class="login" id="loginBox">
-<b>লগইন করো</b>
-<input type="text" id="userId" placeholder="তোমার আইডি লিখো">
-<input type="text" id="userName" placeholder="তোমার নাম লিখো">
-<button onclick="login()">ঢুকো</button>
 </div>
-<div class="title">FREE <span>CNC</span></div>
-<div class="lock-box" id="lockBox">
-<div style="font-size:40px">🔒</div>
-<div style="margin-top:5px">CNC খুলতে পাসওয়ার্ড দাও</div>
-<input type="password" id="cncPass" placeholder="পাসওয়ার্ড">
-<button onclick="unlockCNC()">UNLOCK</button>
-<div class="yt"><a href="https://www.youtube.com/@MASUDRX10" target="_blank">▶</a></div>
+
+<!-- MAIN APP - আগের ডিজাইন -->
+<div id="mainPage" class="hidden">
+<div class="top"><img src="masud.jpg"><h1>MASUD RX</h1><p>Welcome: <b id="showId"></b></p></div>
+
+<div class="box"><div class="vip">MASUD RX VIP PANEL</div>
+<p style="text-align:center;color:#ccc;margin:10px 0">VIP SNC FREE - Admin Password দিয়ে Unlock করো</p>
+<input id="adminPass" type="password" placeholder="Admin Password লিখো">
+<button class="btn" onclick="unlockVIP()">UNLOCK VIP SNC</button>
+<div id="vipOk" class="hidden"><div class="ok">✅ VIP SNC UNLOCKED!<br>এখন তুমি VIP SNC ব্যবহার করতে পারবে</div></div>
 </div>
-<div id="cncList" style="display:none">
-<div class="card"><div><b>লোকেশন CNC</b><br><small>● AUTO - ON</small></div><button>USE</button></div>
-<div class="card"><div><b>হেডশট CNC</b><br><small>● AUTO - ON</small></div><button>USE</button></div>
-<div class="card"><div><b>অটো গান চেঞ্জ CNC</b><br><small>● AUTO - ON</small></div><button>USE</button></div>
+
+<div class="box" style="text-align:center">
+<h2 style="text-align:center">🔑 FREE ADMIN PASSWORD</h2>
+<p style="font-size:22px;background:#000;padding:12px;border-radius:10px">@shakil143@</p>
+<button class="btn btn2" onclick="copyPass()">COPY PASSWORD</button>
 </div>
-<div class="title">VIP <span>PANEL</span></div>
-<div class="panel"><b style="font-size:19px">MASUD RX VIP PANEL</b><br><small>ফুল সেটআপ - প্রিমিয়াম</small></div>
-<div class="contact">
-<a class="tg" href="https://t.me/+8801638766524" target="_blank">Telegram - 01638766524</a>
-<a class="gmail" href="mailto:mgshakil520@gmail.com">Gmail - mgshakil520@gmail.com</a>
+
+<div class="box">
+<h2>💎 PANEL PRICE - আমার থেকে নিতে হবে</h2>
+<div class="price"><div><b>1 দিন</b><br><span style="color:#ffcc00">50 টাকা</span></div><button onclick="buy('1 Day - 50 TK')">BUY</button></div>
+<div class="price"><div><b>3 দিন</b><br><span style="color:#ffcc00">100 টাকা</span></div><button onclick="buy('3 Days - 100 TK')">BUY</button></div>
+<div class="price"><div><b>7 দিন</b><br><span style="color:#ffcc00">120 টাকা</span></div><button onclick="buy('7 Days - 120 TK')">BUY</button></div>
+<div class="price"><div><b>15 দিন</b><br><span style="color:#ffcc00">300 টাকা</span></div><button onclick="buy('15 Days - 300 TK')">BUY</button></div>
+<div class="price"><div><b>30 দিন</b><br><span style="color:#ffcc00">499 টাকা</span></div><button onclick="buy('30 Days - 499 TK')">BUY</button></div>
+<p style="color:#aaa;font-size:13px;text-align:center">প্যানেল কিনতে BUY এ চাপ দিয়ে মেসেজ করো</p>
 </div>
-<div class="footer">MASUD RX © 2026</div>
+</div>
+
 <script>
 function login(){
-let name=document.getElementById('userName').value;
-let id=document.getElementById('userId').value;
-if(name.trim()==""){alert("নাম দাও");return;}
-document.getElementById('welcomeText').innerText="Welcome "+name+" | ID: "+id;
-document.getElementById('loginBox').style.display="none";
-alert("Welcome "+name);
+let id=document.getElementById('userId').value.trim();
+if(!id){alert('আগে তোমার ID লিখো');return;}
+document.getElementById('showId').innerText=id;
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('mainPage').classList.remove('hidden');
 }
-function unlockCNC(){
-let p=document.getElementById('cncPass').value;
-if(p==="MASUD10"){
-document.getElementById('lockBox').style.display="none";
-document.getElementById('cncList').style.display="block";
-}else{alert("ভুল পাসওয়ার্ড! ইউটিউব ভিডিও থেকে পাসওয়ার্ড নাও");}
+function unlockVIP(){
+let p=document.getElementById('adminPass').value;
+if(p==='@shakil143@'){
+document.getElementById('vipOk').classList.remove('hidden');
+alert('VIP SNC Unlocked!');
+}else{alert('ভুল পাসওয়ার্ড! সঠিকটা: @shakil143@');}
 }
+function copyPass(){navigator.clipboard.writeText('@shakil143@');alert('Copy হয়ে গেছে!');}
+function buy(plan){alert(plan+' নিতে WhatsApp এ মেসেজ করো - MASUD RX');}
 </script>
 </body>
 </html>
