@@ -62,25 +62,6 @@ input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-
 <div class="price"><div><b>30 দিন</b><br><span style="color:#ffcc00">499 টাকা</span></div><button onclick="buy('30 Days - 499 TK')">BUY</button></div>
 <p style="color:#aaa;font-size:13px;text-align:center">প্যানেল কিনতে BUY এ চাপ দিয়ে মেসেজ করো</p>
 </div>
-</div>
-
-<script>
-function login(){
-let id=document.getElementById('userId').value.trim();
-if(!id){alert('আগে তোমার ID লিখো');return;}
-document.getElementById('showId').innerText=id;
-document.getElementById('loginPage').classList.add('hidden');
-document.getElementById('mainPage').classList.remove('hidden');
-}
-function unlockVIP(){
-let p=document.getElementById('adminPass').value;
-if(p==='@shakil143@'){
-document.getElementById('vipOk').classList.remove('hidden');
-alert('VIP SNC Unlocked!');
-}else{alert('ভুল পাসওয়ার্ড! সঠিকটা: @shakil143@');}
-}
-function copyPass(){navigator.clipboard.writeText('@shakil143@');alert('Copy হয়ে গেছে!');}
-function buy(plan){alert(plan+' নিতে WhatsApp এ মেসেজ করো - MASUD RX');}
+' নিতে WhatsApp এ মেসেজ করো - MASUD RX');}
 </script>
 </body>
-</html>
